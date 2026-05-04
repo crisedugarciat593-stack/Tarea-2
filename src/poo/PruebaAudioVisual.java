@@ -2,18 +2,25 @@ package poo;
 import uni1a.*;
 
 public class PruebaAudioVisual {
-	public static void main(String[] args) {
-        System.out.println("Hello from Eclipse!");
+    public static void main(String[] args) {
+        // Instanciamos y conectamos
+        Pelicula peli = new Pelicula("Oppenheimer", 148, "Sci-Fi", "Universal");
+        peli.agregarActor(new Actor("Cillian Murphy"));
+        
+        SerieDeTV serie = new SerieDeTV("Breaking Bad", 45, "Drama", 5);
+        serie.agregarTemporada(new Temporada(1, 7));
 
-        // Crear instancias de las subclases
-        ContenidoAudiovisual[] contenidos = new ContenidoAudiovisual[3];
-        contenidos[0] = new Pelicula("Avatar", 125, "Accion", "20th Century Studios");
-        contenidos[1] = new SerieDeTV("Game of Thrones", 60, "Fantasy", 8);
-        contenidos[2] = new Documental("Cosmos", 45, "Science", "Astronomy");
+        Documental docu = new Documental("Cosmos", 60, "Ciencia", "Astronomía");
+        docu.agregarInvestigador(new Investigador("Carl Sagan"));
 
-        // Mostrar los detalles de cada contenido audiovisual
-        for (ContenidoAudiovisual contenido : contenidos) {
+       
+        Podcast podcast = new Podcast("DevTalks", 40, "Tecnología", "Dev Master");
+
+       
+        ContenidoAudiovisual[] catalogo = {peli, serie, docu, podcast};
+        for(ContenidoAudiovisual contenido : catalogo) {
             contenido.mostrarDetalles();
+            System.out.println("-------------------------");
         }
     }
 }
