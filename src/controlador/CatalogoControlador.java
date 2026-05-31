@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class CatalogoControlador {
+
+    // Clase encargada de conectar la Vista con el Modelo
     private VistaConsola vista;
     private GestorArchivosCSV gestorArchivos;
     private List<ContenidoAudiovisual> catalogo;
